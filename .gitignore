@@ -1,0 +1,15 @@
+# Build output (the .exe goes to GitHub Releases, not the repo)
+build/
+release/
+*.spec
+__pycache__/
+
+# Downloaded media
+*.mp4
+*.m4a
+*.mp3
+*.webm
+*.mkv
+
+# Separate Android project archive
+YTDownloaderApp.zip

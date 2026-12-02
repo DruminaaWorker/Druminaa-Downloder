@@ -1,0 +1,5 @@
+yt-dlp
+sv-ttk
+# Build only
+pyinstaller
+pillow
