@@ -39,4 +39,15 @@ Copy-Item LICENSE, TERMS.md $out
 
 # The file to upload to GitHub Releases
 Compress-Archive -Path $out -DestinationPath "release\YouTube-Downloader.zip" -Force
+
+# Installer (shows in Settings > Apps); needs Inno Setup 6
+$iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+          "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($iscc) {
+    & $iscc /Q installer.iss
+    if ($LASTEXITCODE) { throw "Inno Setup failed" }
+    Write-Host "Done: release\YouTube-Downloader-Setup.exe"
+} else {
+    Write-Warning "No installer made: install Inno Setup with  winget install JRSoftware.InnoSetup  and build again."
+}
 Write-Host "Done: $out and release\YouTube-Downloader.zip"

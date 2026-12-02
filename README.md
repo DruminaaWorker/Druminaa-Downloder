@@ -15,8 +15,12 @@
 
 ## Download
 
-Get the latest `YouTube-Downloader.zip` from the [Releases](../../releases) page, unzip it,
-and run `YouTube Downloader.exe`. Keep `ffmpeg.exe` and `ffprobe.exe` in the same folder.
+From the [Releases](../../releases) page, get either:
+
+- **`YouTube-Downloader-Setup.exe`** (recommended): installs the app with a Start menu entry.
+  Uninstall it from **Settings → Apps → Installed apps**.
+- **`YouTube-Downloader.zip`** (portable): unzip and run `YouTube Downloader.exe`.
+  Keep `ffmpeg.exe` and `ffprobe.exe` in the same folder. Uninstall by deleting the folder.
 
 Windows may show a SmartScreen warning because the app is not code-signed:
 click **More info → Run anyway**.
@@ -38,7 +42,9 @@ python ytdl.py --selftest
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-The app is written to `release\YouTube Downloader\`.
+The app is written to `release\YouTube Downloader\`, plus `release\YouTube-Downloader.zip`.
+If [Inno Setup 6](https://jrsoftware.org/isinfo.php) is installed (`winget install JRSoftware.InnoSetup`),
+it also makes `release\YouTube-Downloader-Setup.exe`.
 
 ## Legal
 
